@@ -1,0 +1,48 @@
+# UIのルートウィジェットを定義
+BoxLayout:
+    orientation: 'vertical'
+    padding: 10
+    spacing: 10
+
+
+    # カメラ映像を表示するImageウィジェット
+    # morphcam.kv
+    Image:
+        id: camera_feed
+        # allow_stretch: True と keep_ratio: False の代わり
+        fit_mode: "fill"
+
+
+    # ボタンを配置するための横並びレイアウト
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None # 高さを固定
+        height: '48dp'
+        spacing: 5
+
+        Button:
+            text: 'モザイク'
+            on_press: app.toggle_effect('mosaic')
+        Button:
+            text: '笑い男'
+            on_press: app.toggle_effect('laughing_man')
+
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: '48dp'
+        spacing: 5
+        
+        Button:
+            text: 'アスキーアート'
+            on_press: app.toggle_effect('ascii')
+        Button:
+            text: '漫画風'
+            on_press: app.toggle_effect('cartoon')
+
+    # 終了ボタン
+    Button:
+        text: '終了'
+        size_hint_y: None
+        height: '48dp'
+        on_press: app.stop() # アプリを終了させる
